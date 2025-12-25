@@ -52,19 +52,3 @@ module.exports.PublishMessage = async (channel, bindingKey, message) => {
     throw err;
   }
 };
-
-// subscribe message from rabbitmq
-module.exports.SubscribeMessage = async (channel, service, bindingKey) => {
-  try {
-    const appQueue = await channel.assertQueue(QUEUE_NAME);
-    channel.bindQueue(appQueue.queue, EXCHANGE_NAME, bindingKey);
-    channel.consume(appQueue.queue,  (data) => {
-      console.log("Message received successfully");
-      console.log(data.content.toString());
-      channel.ack(data);
-    })
-  }catch (err) {
-    throw err;
-  }
-
-}

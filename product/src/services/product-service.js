@@ -13,18 +13,17 @@ class ProductServices {
     return FormData(productRes);
   }
 
-  async GetProductPayload(userId, { productId }, event) {
+  async GetProductPayload(userId, { productId, qty }, event) {
     const product = await this.repository.FindById(productId);
 
     if (!product) {
       throw new ValidationError("Product not found");
     }
-      const payload = {
-        event,
-        data: { userId, product },
-      };
-      return FormData(payload);
-    
+    const payload = {
+      event,
+      data: { userId, product, qty },
+    };
+    return FormData(payload);
   }
 }
 

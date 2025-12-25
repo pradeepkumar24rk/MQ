@@ -39,7 +39,18 @@ module.exports = (app, channel) => {
       next(error);
     }
   });
-
+  
+  app.get("/cart", userAuth, async (req, res,next) => {
+    try {
+      const { _id } = req.user;
+      const data = await service.GetCart(_id);
+      return res.status(200).json(data);
+    } catch (error) {
+      next(error);
+    }
+  });
+  
+  
   app.get("/whoami", (req, res) => {
     return res.status(200).json({
       msg: "/customer: I am customer",

@@ -62,18 +62,43 @@ class CustomerServices {
       customerId,
       product
     );
- 
+  }
+  
+  async AddToCart(customerId, product, qty,isRemove=false) {
+    return this.repository.AddToCartItem(
+      customerId,
+      product,
+      qty,
+      isRemove
+    );
+  }
+  
+  async GetCart(customerId) {
+    return this.repository.GetCartItems(customerId);
+  }
+  
+  async AddToOrder(orderInput) {
+    return this.repository.AddToOrderItem(orderInput);
   }
 
   async SubscribeEvents(payload) {
     payload = JSON.parse(payload);
     const { event, data } = payload;
-    const { userId, product } = data;
+    const { userId, product,qty,order } = data;
 
     switch (event) {
       case "ADD_TO_WISHLIST":
       case "REMOVE_FROM_WISHLIST":
         this.AddToWishlist(userId, product);
+        break;
+      case "ADD_TO_CART":
+        this.AddToCart(userId, product, qty);
+        break;
+        case "REMOVE_FROM_CART":
+        this.AddToCart(userId, product, qty,true);
+        break;
+        case "CREATE_ORDER":
+        this.AddToOrder({ customerId: userId, order });
         break;
       default:
         break;
