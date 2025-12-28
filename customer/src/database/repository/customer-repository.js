@@ -20,6 +20,10 @@ class CustomerRepository {
   async FindCustomer({ email }) {
     return CustomerModel.findOne({ email });
   }
+  
+  async FindCustomerById(customerId) {
+    return CustomerModel.findById(customerId);
+  }
 
   async WishList(customerId) {
     //throw new ValidationError("Test Error");

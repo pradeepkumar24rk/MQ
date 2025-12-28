@@ -50,6 +50,16 @@ module.exports = (app, channel) => {
     }
   });
   
+  app.get("/profile", userAuth, async (req, res,next) => {
+    try {
+      const { _id } = req.user;
+      const data = await service.GetCustomerById(_id);
+      return res.status(200).json(data); 
+    } catch (error) {
+      next(error);
+    }
+  })
+  
   
   app.get("/whoami", (req, res) => {
     return res.status(200).json({

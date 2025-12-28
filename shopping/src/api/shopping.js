@@ -22,9 +22,21 @@ module.exports = (app, channel) => {
     try {
       const { _id } = req.user;
       const { txnNumber } = req.body;
-      const { data } = await service.CreateOrder({ _id, txnNumber });
-      const payload = service.GetOrderPayload(_id, data, "CREATE_ORDER");
+      const data  = await service.CreateOrder({ _id, txnNumber });
+      console.log("order data", data);
+      const payload = await service.GetOrderPayload(_id, data, "CREATE_ORDER");
+      console.log("payload",payload);
       PublishMessage(channel, CUSTOMER_BINDING_KEY, JSON.stringify(payload));
+      return res.status(200).json(data);
+    } catch (error) {
+      next(error);
+    }
+  });
+  
+  app.get("/orders", userAuth, async (req, res, next) => {
+    try {
+      const { _id } = req.user;
+      const data = await service.GetOrders(_id);
       return res.status(200).json(data);
     } catch (error) {
       next(error);

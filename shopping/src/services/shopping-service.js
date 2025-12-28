@@ -12,20 +12,21 @@ class ShoppingServices {
   async GetCart(customerId) {
     return this.repository.GetCartByCustomerId(customerId);
   }
-  
+
   async CreateOrder(orderInput) {
     return this.repository.CreateOrder(orderInput);
   }
-  
+
   async GetOrders(customerId) {
     return this.repository.GetOrdersByCustomerId(customerId);
   }
-  
-  async GetOrderPayload(customerId, order, event) {
-    if(order){
-      const payload = {
+
+  async GetOrderPayload(userId, order, event) {
+    let payload = {};
+    if (order) {
+      payload = {
         event,
-        data: { customerId, order },
+        data: { userId, order },
       };
       return payload;
     }

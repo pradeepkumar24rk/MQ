@@ -6,7 +6,10 @@ const {
   ValidatePassword,
   GenerateToken,
 } = require("../utils");
-const { NotFoundError, ValidationError } = require("../utils/errors/app-errors");
+const {
+  NotFoundError,
+  ValidationError,
+} = require("../utils/errors/app-errors");
 
 class CustomerServices {
   constructor() {
@@ -31,7 +34,7 @@ class CustomerServices {
     const existingCustomer = await this.repository.FindCustomer({
       email,
     });
-    
+
     if (!existingCustomer) {
       throw new NotFoundError("Customer not found");
     }
@@ -52,31 +55,27 @@ class CustomerServices {
     });
     return { _id: existingCustomer._id, token };
   }
+  
+  async GetCustomerById(customerId) {
+    return this.repository.FindCustomerById(customerId);
+  }
 
   async GetWishList(customerId) {
     return this.repository.WishList(customerId);
   }
 
   async AddToWishlist(customerId, product) {
-    return this.repository.AddWishListItem(
-      customerId,
-      product
-    );
+    return this.repository.AddWishListItem(customerId, product);
   }
-  
-  async AddToCart(customerId, product, qty,isRemove=false) {
-    return this.repository.AddToCartItem(
-      customerId,
-      product,
-      qty,
-      isRemove
-    );
+
+  async AddToCart(customerId, product, qty, isRemove = false) {
+    return this.repository.AddToCartItem(customerId, product, qty, isRemove);
   }
-  
+
   async GetCart(customerId) {
     return this.repository.GetCartItems(customerId);
   }
-  
+
   async AddToOrder(orderInput) {
     return this.repository.AddToOrderItem(orderInput);
   }
@@ -84,7 +83,7 @@ class CustomerServices {
   async SubscribeEvents(payload) {
     payload = JSON.parse(payload);
     const { event, data } = payload;
-    const { userId, product,qty,order } = data;
+    const { userId, product, qty, order } = data;
 
     switch (event) {
       case "ADD_TO_WISHLIST":
@@ -94,10 +93,10 @@ class CustomerServices {
       case "ADD_TO_CART":
         this.AddToCart(userId, product, qty);
         break;
-        case "REMOVE_FROM_CART":
-        this.AddToCart(userId, product, qty,true);
+      case "REMOVE_FROM_CART":
+        this.AddToCart(userId, product, qty, true);
         break;
-        case "CREATE_ORDER":
+      case "CREATE_ORDER":
         this.AddToOrder({ customerId: userId, order });
         break;
       default:
