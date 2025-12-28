@@ -1,7 +1,3 @@
-const {
-  NotFoundError,
-  ValidationError,
-} = require("../../utils/errors/app-errors");
 const { CartModel, OrderModel } = require("../models");
 
 class ShoppingRepository {
@@ -58,12 +54,12 @@ class ShoppingRepository {
   async CreateOrder(orderInput) {
     const cart = await CartModel.findOne({ customerId: orderInput._id });
     if (!cart) {
-      throw new NotFoundError("Cart not found for the customer");
+      throw new Error("Cart not found for the customer");
     }
     let amount = 0;
     let cartItems = cart.items;
     if (cartItems.length === 0) {
-      throw new ValidationError("No items in the cart to place an order");
+      throw new Error("No items in the cart to place an order");
     }
     cartItems.forEach((item) => {
       amount += item.product.price * item.unit;
